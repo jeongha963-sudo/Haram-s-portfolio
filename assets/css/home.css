@@ -1,0 +1,30 @@
+@font-face{font-family:HomeFraunces;src:url("../fonts/fraunces/Fraunces_700Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:HomePoppins;src:url("../fonts/poppins/Poppins_400Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+.index-page .home-hero{
+  --home-ivory:#fcf5eb;--home-pink:#b26b83;--home-plum:#67435f;--home-butter:#f8e49d;
+  position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;
+  padding:70px 20px;text-align:center;
+  background:var(--home-ivory) url("../img/portfolio/home-poster.jpg") center/cover no-repeat;
+}
+.index-page .home-hero .hero-video{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.index-page .home-hero .hero-content{position:relative;max-width:850px;width:100%;animation:home-fade .7s ease both}
+.index-page .home-hero h2{font:700 clamp(48px,7.4vw,122px)/.96 HomeFraunces,Georgia,serif;color:var(--home-pink);margin:0;letter-spacing:-.02em}
+.index-page .home-hero h2 span{display:block;font-size:.94em;margin-top:.14em}
+.index-page .home-hero p{font:400 clamp(12px,1.45vw,22px)/1.55 HomePoppins,Arial,sans-serif;color:var(--home-plum);letter-spacing:.24em;margin:30px 0 0}
+.index-page .home-hero .portfolio-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 29px;border-radius:100px;margin-top:36px;background:var(--home-butter);font:400 clamp(14px,1.2vw,18px)/1.5 HomePoppins,Arial,sans-serif;color:#573a50;transition:background .2s ease,transform .2s ease}
+.index-page .home-hero .portfolio-button:hover{background:#f5d979;transform:translateY(-2px)}
+.index-page .home-hero .portfolio-button span{font-size:1.25em;line-height:1}
+.index-page .home-hero .motion-control{position:absolute;bottom:18px;left:20px;border:1px solid #bda4b3;border-radius:50%;background:#fff9f2d9;color:var(--home-plum);width:42px;height:42px;cursor:pointer}
+.index-page .home-hero .motion-control[hidden]{display:none}
+.index-page .home-hero :is(a,button):focus-visible{outline:3px solid var(--home-plum);outline-offset:5px}
+@keyframes home-fade{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){
+  .index-page .home-hero h2{font-size:clamp(37px,9.2vw,67px)}
+  .index-page .home-hero h2 span{font-size:.89em}
+  .index-page .home-hero p{max-width:300px;margin:22px auto 0;letter-spacing:.15em}
+  .index-page .home-hero .portfolio-button{margin-top:28px}
+}
+@media(prefers-reduced-motion:reduce){
+  .index-page .home-hero *{animation:none!important;transition:none!important}
+  .index-page .home-hero .portfolio-button:hover{transform:none}
+}
