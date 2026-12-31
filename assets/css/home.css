@@ -112,3 +112,10 @@
     font-size: 24px;
   }
 }
+
+/* Compact desktop navigation without changing horizontal spacing. */
+@media (min-width: 1200px) {
+  .index-page #header .navmenu > ul > li {
+    padding-block: 5px;
+  }
+}
