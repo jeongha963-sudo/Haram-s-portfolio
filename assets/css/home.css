@@ -50,6 +50,7 @@
 }
 .index-page #header .logo .sitename {
   font-family: HomeFraunces, Georgia, serif;
+  font-size: 26px;
   font-weight: 700;
   color: #67435f;
 }
@@ -81,7 +82,7 @@
   padding-block: 18px;
 }
 .index-page #header > .container-fluid {
-  padding-inline: clamp(24px, 4vw, 56px);
+  padding-inline: clamp(34px, calc(4vw + 10px), 66px);
 }
 .index-page #header .logo {
   gap: 10px;
@@ -99,13 +100,13 @@
     padding-block: 12px;
   }
   .index-page #header > .container-fluid {
-    padding-inline: clamp(16px, 4vw, 28px);
+    padding-inline: clamp(26px, calc(4vw + 10px), 38px);
   }
   .index-page #header .logo .brand-mark {
     width: 36px;
     height: 36px;
   }
   .index-page #header .logo .sitename {
-    font-size: 28px;
+    font-size: 24px;
   }
 }
