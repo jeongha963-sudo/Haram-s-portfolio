@@ -32,7 +32,7 @@
 /* Home chrome — Soft & Modern; other pages retain their own styles. */
 .index-page #header,
 .index-page #footer {
-  --background-color: #f8e49d;
+  --background-color: #fef6f0;
   --default-color: #67435f;
   --heading-color: #67435f;
   background-color: var(--background-color);
@@ -52,7 +52,7 @@
   font-family: HomeFraunces, Georgia, serif;
   font-size: 26px;
   font-weight: 700;
-  color: #67435f;
+  color: #c47589;
 }
 .index-page #header .navmenu a {
   font-family: HomePoppins, Poppins, Arial, sans-serif;
@@ -79,7 +79,8 @@
 
 /* Home brand mark and comfortable responsive header spacing. */
 .index-page #header {
-  padding-block: 12px;
+  padding-block: 16px;
+  min-height: 72px;
 }
 .index-page #header > .container-fluid {
   padding-inline: clamp(34px, calc(4vw + 10px), 66px);
@@ -98,6 +99,7 @@
 @media (max-width: 1199px) {
   .index-page #header {
     padding-block: 9px;
+    min-height: 0;
   }
   .index-page #header > .container-fluid {
     padding-inline: clamp(26px, calc(4vw + 10px), 38px);
