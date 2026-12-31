@@ -28,3 +28,50 @@
   .index-page .home-hero *{animation:none!important;transition:none!important}
   .index-page .home-hero .portfolio-button:hover{transform:none}
 }
+
+/* Home chrome — Soft & Modern; other pages retain their own styles. */
+.index-page #header,
+.index-page #footer {
+  --background-color: #f8e49d;
+  --default-color: #67435f;
+  --heading-color: #67435f;
+  background-color: var(--background-color);
+  color: var(--default-color);
+}
+.index-page #header {
+  --nav-color: #67435f;
+  --nav-hover-color: #94556c;
+  --nav-hover-color-hr: #94556c;
+  --nav-dropdown-color: #67435f;
+  --nav-dropdown-hover-color: #94556c;
+  --nav-mobile-background-color: #fcf5eb;
+  --nav-dropdown-background-color: #fcf5eb;
+  --nav-font: HomePoppins, Poppins, Arial, sans-serif;
+}
+.index-page #header .logo .sitename {
+  font-family: HomeFraunces, Georgia, serif;
+  font-weight: 700;
+  color: #67435f;
+}
+.index-page #header .navmenu a {
+  font-family: HomePoppins, Poppins, Arial, sans-serif;
+  font-weight: 400;
+}
+.index-page #header .navmenu > ul > li > a::before {
+  background-color: #b26b83;
+}
+.index-page #footer {
+  font-family: HomePoppins, Poppins, Arial, sans-serif;
+}
+.index-page #scroll-top {
+  background-color: #b26b83;
+  transition: all 0.4s, background-color 0.3s;
+}
+.index-page #scroll-top i {
+  color: #ffffff;
+}
+.index-page #scroll-top:hover,
+.index-page #scroll-top:focus-visible {
+  background-color: #94556c;
+  color: #ffffff;
+}
