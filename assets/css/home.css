@@ -79,7 +79,7 @@
 
 /* Home brand mark and comfortable responsive header spacing. */
 .index-page #header {
-  padding-block: 18px;
+  padding-block: 17px;
 }
 .index-page #header > .container-fluid {
   padding-inline: clamp(34px, calc(4vw + 10px), 66px);
@@ -97,7 +97,7 @@
 }
 @media (max-width: 1199px) {
   .index-page #header {
-    padding-block: 12px;
+    padding-block: 11px;
   }
   .index-page #header > .container-fluid {
     padding-inline: clamp(26px, calc(4vw + 10px), 38px);
