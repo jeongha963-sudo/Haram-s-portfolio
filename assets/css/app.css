@@ -39,7 +39,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rose-dark); out
 .hero-video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 .site-header { position: relative; z-index: 2; min-height: var(--header-height); display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 10px var(--page-gutter); border-bottom: 1px solid rgba(255,255,255,.84); background: rgba(255,248,246,.12); }
 .brand { display: inline-flex; align-items: center; flex-shrink: 0; gap: .2em; color: var(--rose); font-family: var(--font-display); font-size: clamp(23px, 2.3vw, 38px); font-weight: 400; line-height: 1; }
-.brand-star, .orbit-star { display: block; background: currentColor; clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 64%, 50% 100%, 39% 64%, 0 50%, 39% 36%); }
+.brand-star { display: block; background: currentColor; clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 64%, 50% 100%, 39% 64%, 0 50%, 39% 36%); }
 .brand-star { width: .58em; height: .68em; }
 .site-nav { display: flex; align-items: center; gap: clamp(8px, 1.8vw, 32px); }
 .nav-link { display: inline-flex; align-items: center; justify-content: center; padding: 5px 15px 6px; border-radius: 999px; font-family: var(--font-display); font-style: italic; font-size: clamp(18px, 1.75vw, 29px); line-height: 1.35; white-space: nowrap; transition: background .25s, color .25s; }
@@ -51,11 +51,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rose-dark); out
 .title-wrap { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
 h1 { position: relative; z-index: 1; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: clamp(54px, 8.1vw, 148px); line-height: .97; letter-spacing: -.045em; color: var(--rose); margin: 0; }
 h1 span { display: block; padding: 0 .045em .07em 0; }
-.orbit { position: absolute; z-index: 0; pointer-events: none; width: 119%; height: 118%; top: -10%; left: -10.2%; border: 1.5px solid var(--rose-line); border-radius: 50%; transform: rotate(-24deg); opacity: .72; mask-image: linear-gradient(to right, #000 0%, #000 22%, transparent 34%, transparent 66%, #000 78%, #000 100%); }
-.orbit-star { position: absolute; z-index: 2; color: #bd5a76; pointer-events: none; }
-.orbit-star-top { width: clamp(24px, 4.3vw, 73px); height: clamp(24px, 4.3vw, 73px); top: -21%; right: 9%; }
-.orbit-star-bottom { width: clamp(12px, 2vw, 34px); height: clamp(12px, 2vw, 34px); bottom: -9%; left: -5%; }
-.hero-subtitle { position: relative; display: flex; justify-content: center; align-items: center; gap: clamp(12px, 2vw, 35px); color: var(--rose); margin: clamp(20px, 2.25vw, 38px) 0 0; font-size: clamp(11px, 1.48vw, 25px); line-height: 1.5; letter-spacing: .29em; font-weight: 500; white-space: nowrap; }
+/* A single geometric ellipse; only the letter regions are masked out. */
+.orbit { position: absolute; z-index: 0; pointer-events: none; inset: 0; width: 100%; height: 100%; overflow: visible; visibility: hidden; }
+.orbit.is-ready { visibility: visible; }
+.orbit-line { fill: none; stroke: var(--rose-line); stroke-width: 1.5px; stroke-opacity: .72; vector-effect: non-scaling-stroke; }
+.orbit-star-shape { fill: #bd5a76; }
+.hero-subtitle { position: relative; display: flex; justify-content: center; align-items: center; gap: clamp(12px, 2vw, 35px); color: var(--rose); margin: calc(clamp(24px, 2.25vw, 38px) + var(--orbit-overhang, 0px)) 0 0; font-size: clamp(11px, 1.48vw, 25px); line-height: 1.5; letter-spacing: .29em; font-weight: 500; white-space: nowrap; }
 .hero-subtitle::before,.hero-subtitle::after { content: ""; display: block; flex: 0 1 58px; height: 1px; background: #bc6078; }
 .explore-button { display: inline-flex; justify-content: center; align-items: center; gap: .75em; border-radius: 999px; color: var(--ink); background: var(--butter); border: 1px solid rgba(255,255,255,.84); padding: 12px 43px 14px; font-family: var(--font-display); font-size: clamp(21px, 1.8vw, 31px); line-height: 1.25; margin-top: clamp(35px, 3.5vw, 62px); transition: background .25s, transform .25s, box-shadow .25s; }
 .explore-button:hover { background: var(--butter-hover); transform: translateY(-3px); box-shadow: 0 8px 26px rgba(167,67,94,.15); }
@@ -84,8 +85,6 @@ h1 span { display: block; padding: 0 .045em .07em 0; }
   .hero-subtitle { font-size: 10px; letter-spacing: .17em; gap: 8px; flex-wrap: wrap; }
   .hero-subtitle::before, .hero-subtitle::after { flex-basis: 12px; }
   .explore-button { font-size: 21px; padding: 11px 28px 13px; margin-top: 32px; }
-  .orbit { width: 111%; left: -5%; }
-  .orbit-star-bottom { left: 0; }
 }
 @media (max-width: 360px) {
   :root { --page-gutter: 12px; }
@@ -100,7 +99,7 @@ h1 span { display: block; padding: 0 .045em .07em 0; }
   .nav-link { font-size: 17px; padding-block: 3px; }
   .hero { padding-block: 8px 20px; }
   h1 { font-size: clamp(39px, 12vh, 75px); }
-  .hero-subtitle { margin-top: 12px; font-size: 12px; }
+  .hero-subtitle { margin-top: calc(10px + var(--orbit-overhang, 0px)); font-size: 12px; }
   .explore-button { margin-top: 16px; font-size: 19px; padding: 8px 25px; }
   .video-toggle { width: 34px; height: 34px; bottom: 10px; }
 }
