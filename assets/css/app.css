@@ -350,6 +350,11 @@ html:has(.main-page) { scroll-behavior: smooth; }
 .work-feature .work-image, .work-feature-secondary .work-image { height: clamp(185px, 16vw, 253px); }
 .work-small .work-image { height: clamp(132px, 11vw, 178px); }
 .work-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .38s ease; }
+/* Project mockups and the four-character illustration must stay fully visible. */
+.work-show-full .work-image img { object-fit: contain; }
+.work-forest-friends .work-image { background: #dce9bd; }
+.work-osulloc .work-image { background: #f2f1ee; }
+.work-cinema .work-image { background: #282425; }
 .work-caption { min-height: 54px; flex: 1; display: grid; grid-template-columns: auto minmax(0,1fr) 18px; align-content: center; align-items: center; gap: 7px 10px; padding: 11px 13px; }
 .work-category { font-family: var(--font-display); font-style: italic; font-size: 14px; line-height: 1.3; color: var(--rose-dark); padding-right: 10px; border-right: 1px solid var(--about-line); }
 .work-caption h3 { min-width: 0; margin: 0; color: var(--about-copy); font-size: clamp(14px, 1.05vw, 17px); line-height: 1.45; font-weight: 650; letter-spacing: -.025em; word-break: keep-all; overflow-wrap: anywhere; }
