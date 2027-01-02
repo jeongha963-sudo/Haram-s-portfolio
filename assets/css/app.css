@@ -161,8 +161,6 @@ h1 span { display: block; padding: 0 .045em .07em 0; }
 .about-portrait-ribbon::after { inset: 48% -15% -85% -8%; transform: rotate(-9deg); background: linear-gradient(170deg, rgba(255,245,248,.94), #fff6f1 80%); border-radius: 62% 50% 0 0; }
 .about-profile { position: relative; padding: 4px 0 8px; align-self: center; min-width: 0; }
 .about-display { font-family: var(--font-display); font-weight: 400; font-style: italic; color: var(--rose); font-size: clamp(48px, 5.2vw, 83px); letter-spacing: -.055em; line-height: .98; margin: 0; }
-.about-display > span { display: inline-block; position: relative; isolation: isolate; }
-.about-display > span::after { content: ""; position: absolute; z-index: -1; background: var(--butter); width: .32em; height: .32em; border-radius: 50%; right: -.11em; bottom: .07em; }
 .profile-title { font-size: clamp(43px, 4.8vw, 74px); margin-bottom: 18px; }
 .profile-lead { font-size: clamp(17px, 1.65vw, 24px); font-weight: 650; line-height: 1.48; letter-spacing: -.04em; word-break: keep-all; margin: 0 0 14px; }
 .profile-description { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.62; letter-spacing: -.022em; word-break: keep-all; margin: 0 0 clamp(20px, 2vw, 30px); }
@@ -294,14 +292,16 @@ h1 span { display: block; padding: 0 .045em .07em 0; }
 html:has(.main-page) { scroll-behavior: smooth; }
 .main-page #about,
 .main-page #portfolio { scroll-margin-top: calc(var(--header-height) + 2px); }
-.main-page .about-main { padding-bottom: clamp(82px, 8vw, 132px); }
+.main-page #main {
+  background: radial-gradient(ellipse at 50% 36%, #fffaf6 0%, #fff5ef 78%, #fcece9 100%);
+}
+.main-page .about-main { padding-bottom: 0; background: transparent; }
 .portfolio-section {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: clamp(40px, 4.8vw, 80px) var(--page-gutter) clamp(110px, 10vw, 160px);
-  background: radial-gradient(ellipse at 50% 26%, #fffaf6 0%, #fff5ef 70%, #fcece9 100%);
-  border-top: 1px solid var(--about-line);
+  background: transparent;
 }
 .portfolio-grid {
   --work-gap: clamp(10px, 1.1vw, 20px);
