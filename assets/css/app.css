@@ -46,7 +46,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rose-dark); out
 .nav-link { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 13px 5px; border-radius: 999px; font-family: var(--font-display); font-style: italic; font-size: clamp(16px, 1.45vw, 24px); line-height: 1.35; white-space: nowrap; transition: color .25s; }
 .nav-link::before { content: ""; position: absolute; z-index: -1; inset: 6px 0; border-radius: inherit; background: transparent; transition: background .25s; }
 .nav-link.active::before, .nav-link[aria-current="page"]::before { background: var(--butter); }
-.nav-link:hover { color: var(--rose-dark); }
+.nav-link:hover, .nav-link.active, .nav-link[aria-current="page"], .nav-link[aria-current="location"] { color: var(--rose-dark); }
 .nav-link:hover::before { background: rgba(255,230,174,.70); }
 .home-main { position: relative; height: calc(100% - var(--header-height)); }
 .hero { width: 100%; height: 100%; display: grid; place-items: center; padding: 24px var(--page-gutter) 56px; }
