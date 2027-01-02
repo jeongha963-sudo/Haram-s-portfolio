@@ -31,9 +31,20 @@
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-content">
         <div class="title-wrap">
-          <div class="orbit" aria-hidden="true"></div>
-          <span class="orbit-star orbit-star-top" aria-hidden="true"></span>
-          <span class="orbit-star orbit-star-bottom" aria-hidden="true"></span>
+          <svg class="orbit" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <mask id="orbit-letter-gaps" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+                <rect class="orbit-mask-field" fill="white"/>
+                <rect class="orbit-letter-gap" fill="black"/>
+                <rect class="orbit-letter-gap" fill="black"/>
+              </mask>
+            </defs>
+            <g mask="url(#orbit-letter-gaps)">
+              <ellipse class="orbit-line"/>
+            </g>
+            <path class="orbit-star-shape orbit-star-top"/>
+            <path class="orbit-star-shape orbit-star-bottom"/>
+          </svg>
           <h1 id="hero-heading" lang="en"><span>HARAM</span><span>PORTFOLIO</span></h1>
         </div>
         <p class="hero-subtitle" lang="en">GRAPHIC &amp; MOTION DESIGN</p>
