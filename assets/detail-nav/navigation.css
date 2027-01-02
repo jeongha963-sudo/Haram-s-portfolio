@@ -1,0 +1,34 @@
+/* Shared detail navigation — based on Pretendard Variable (OFL). */
+@font-face {
+  font-family: "Haram Navigation";
+  src: url("HaramNavigation-Latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+2013-2014, U+2019;
+}
+header.haram-project-header nav a {
+  font-family: "Haram Navigation", Pretendard, system-ui, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  font-style: normal !important;
+  letter-spacing: 0.025em !important;
+  line-height: 1.35;
+}
+header.haram-project-header a.haram-project-brand,
+header.haram-project-header a.haram-project-brand span {
+  font-family: "Haram Navigation", Pretendard, system-ui, sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.8125rem !important;
+  font-style: normal !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.35;
+}
+@media (max-width: 600px) {
+  header.haram-project-header nav a { font-size: 0.75rem !important; }
+  header.haram-project-header a.haram-project-brand,
+  header.haram-project-header a.haram-project-brand span { font-size: 0.6875rem !important; letter-spacing: 0.035em !important; }
+}
+@media (max-width: 360px) {
+  header.haram-project-header nav a { font-size: 0.71875rem !important; letter-spacing: 0.01em !important; }
+}
