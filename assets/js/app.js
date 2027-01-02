@@ -154,3 +154,68 @@
     });
   }
 })();
+
+/* MAIN — category filters and scroll-aware navigation. */
+(() => {
+  "use strict";
+  const grid = document.querySelector(".portfolio-grid");
+  if (!grid) return;
+
+  const filterButtons = [...grid.querySelectorAll("[data-filter]")];
+  const cards = [...grid.querySelectorAll(".work-card[data-category]")];
+  const status = document.getElementById("portfolio-status");
+
+  function filterWorks(category) {
+    // The grid reflows visible cards so changing a category never leaves gaps.
+    grid.classList.toggle("is-filtered", category !== "all");
+    filterButtons.forEach(button => {
+      const selected = button.dataset.filter === category;
+      button.classList.toggle("active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+    let visible = 0;
+    cards.forEach(card => {
+      card.hidden = category !== "all" && card.dataset.category !== category;
+      if (!card.hidden) visible++;
+    });
+    if (status) status.textContent = visible + "개의 작업물";
+    // When the result set shrinks, keep the gallery rather than the resume in view.
+    if (portfolio && header && portfolio.getBoundingClientRect().top > header.getBoundingClientRect().bottom + 2) {
+      portfolio.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+    scheduleNavigation();
+  }
+
+  const portfolio = document.getElementById("portfolio");
+  const header = document.querySelector(".site-header");
+  const navLinks = [...document.querySelectorAll(".site-nav [data-section]")];
+  let scheduled = false;
+
+  function updateNavigation() {
+    scheduled = false;
+    if (!portfolio || !header) return;
+    const threshold = header.getBoundingClientRect().bottom + Math.min(120, innerHeight * .17);
+    const active = portfolio.getBoundingClientRect().top <= threshold ? "portfolio" : "about";
+    navLinks.forEach(link => {
+      const selected = link.dataset.section === active;
+      link.classList.toggle("active", selected);
+      if (selected) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function scheduleNavigation() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(updateNavigation);
+    }
+  }
+  filterButtons.forEach(button => button.addEventListener("click", () => filterWorks(button.dataset.filter)));
+  window.addEventListener("scroll", scheduleNavigation, { passive: true });
+  window.addEventListener("resize", scheduleNavigation, { passive: true });
+  window.addEventListener("hashchange", scheduleNavigation);
+  window.addEventListener("pageshow", scheduleNavigation);
+  window.addEventListener("load", scheduleNavigation);
+  if (document.fonts) document.fonts.ready.then(scheduleNavigation);
+  updateNavigation();
+})();
